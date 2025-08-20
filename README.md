@@ -1,54 +1,53 @@
 
-# 📞 Identificación de Operadores Ineficaces - CallMeMaybe
+# 📞 Identification of Inefficient Operators – CallMeMaybe
 
-## Descripción del Proyecto
+## Project Description
 
-Este proyecto tiene como objetivo identificar operadores ineficaces del servicio de telefonía virtual CallMeMaybe, evaluando su desempeño en términos de llamadas atendidas, pérdidas, tiempos de espera y productividad.
-La motivación principal es mejorar la calidad del servicio al cliente mediante la detección temprana de operadores con bajo rendimiento y proponer medidas correctivas basadas en evidencia.
+This project aims to identify inefficient operators in the CallMeMaybe virtual telephony service by evaluating their performance in terms of answered calls, missed calls, waiting times, and productivity.
+The main motivation is to improve customer service quality through the early detection of underperforming operators and the proposal of evidence-based corrective actions.
 
-## Datos Utilizados
+## Data Used
 
-Se trabajó con dos fuentes principales:
-- telecom_dataset_us.csv → Registros de llamadas (entrantes/salientes, duración, estado, operador, tiempo de espera, etc.).
-- telecom_clients_us.csv → Información de clientes (user_id, plan tarifario, fecha de registro).
+Two primary datasets were used:
+- telecom_dataset_us.csv → Call records (incoming/outgoing, duration, status, operator, waiting time, etc.).
+- telecom_clients_us.csv → Client information (user_id, tariff plan, registration date).
 
-## Metodología
-- Limpieza de datos
-  - Eliminación de registros sin operador asignado (~15%).
-  - Eliminación de duplicados (~8.5%).
-  - Dataset final: 41,546 registros de llamadas y 732 clientes.
+## Methodology
 
-- Análisis exploratorio de datos (EDA)
-  - Comparación entre llamadas atendidas vs. perdidas.
-  - Correlaciones entre duración y tiempo de espera.
-  - Identificación de operadores con desempeño extremo (ej. 100% llamadas perdidas).
-  - Modelado y segmentación
+### Data Cleaning
+- Removed records without assigned operators (~15%).
+- Removed duplicates (~8.5%).
+- Final dataset: 41,546 call records and 732 clients.
 
-- Clustering con K-Means en base a:
-  - % de llamadas perdidas
-  - Tiempo promedio de espera
-  - Llamadas salientes promedio
+### Exploratory Data Analysis (EDA)
+- Comparison between answered vs. missed calls.
+- Correlations between call duration and waiting time.
+- Identification of operators with extreme performance (e.g., 100% missed calls).
+- Modeling and segmentation.
 
-- Validación de diferencias con pruebas estadísticas no paramétricas (Mann-Whitney U).
+### Clustering with K-Means based on:
+- % of missed calls
+- Average waiting time
+- Average outgoing calls
+- Validation of group differences using non-parametric statistical tests (Mann-Whitney U).
 
-## 📈 Resultados Clave
+## 📈 Key Results
+- 31% of operators were classified as inefficient, showing high waiting times and call losses.
+- Statistical tests confirmed significant differences between high-performance and inefficient groups (p < 0.05).
 
-- 31% de los operadores fueron clasificados como ineficaces, con altos tiempos de espera y pérdidas de llamadas.
-- Las pruebas estadísticas confirmaron diferencias significativas entre grupos de alto rendimiento e ineficaces (p < 0.05).
-
-## Conclusiones y Recomendaciones
-- Operadores de alto rendimiento (52%) → buenas prácticas a documentar y replicar.
-- Operadores promedio (17%) → requieren optimizar carga laboral y protocolos.
-- Operadores ineficaces (31%) → necesitan capacitación, monitoreo y posible redistribución de funciones.
-
-## Tecnologías y Herramientas
+## Conclusions & Recommendations
+- High-performing operators (52%) → best practices to be documented and replicated.
+- Average operators (17%) → require workload optimization and improved protocols.
+- Inefficient operators (31%) → need training, monitoring, and possible redistribution of tasks.
+- 
+## Technologies & Tools
 - Python (pandas, scikit-learn, scipy, matplotlib, seaborn)
-- Métodos estadísticos: Shapiro-Wilk, Levene, Mann-Whitney U
+- Statistical methods: Shapiro-Wilk, Levene, Mann-Whitney U
 - Machine Learning: K-Means Clustering
 
-## 🔎 Fuentes y Referencias
-- telecom_dataset_us.csv — Dataset de llamadas.
-- telecom_clients_us.csv — Dataset de clientes.
-- Python Documentation
-- Scikit-learn Documentation
-- Pandas Documentation
+## 🔎 Sources & References
+- telecom_dataset_us.csv — Call records dataset  
+- telecom_clients_us.csv — Client dataset  
+- Python Documentation  
+- Scikit-learn Documentation  
+- Pandas Documentation 
